@@ -1,0 +1,55 @@
+name: habitflow
+description: "HabitFlow — a clean, minimal habit tracker with a freemium model (free + premium via in-app purchase)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Local-first NoSQL storage (100% offline, no cloud needed for the free tier).
+  # Hive Community Edition is the actively-maintained pure-Dart fork of Hive v2.
+  hive_ce: 2.19.3
+  hive_ce_flutter: 2.3.4
+
+  # State management.
+  flutter_riverpod: 2.5.1
+
+  # Filesystem path resolution for Hive's storage directory.
+  path_provider: 2.1.5
+
+  # Local notifications (one per habit, premium allows multiple).
+  flutter_local_notifications: 18.0.1
+  # Required for scheduling notifications on Android 13+ (POST_NOTIFICATIONS).
+  # timezone is bundled by flutter_local_notifications but we declare it explicitly
+  # for the schedule helpers.
+  timezone: 0.10.0
+
+  # In-app purchases (monthly subscription + lifetime unlock for premium).
+  in_app_purchase: ^3.2.0
+
+  # Firebase (optional cloud sync for premium users only).
+  firebase_core: ^3.13.0
+  firebase_auth: ^5.5.2
+  cloud_firestore: ^5.6.6
+  google_sign_in: ^6.2.2
+
+  # Date / number formatting.
+  intl: 0.20.2
+
+  # Declarative, tween-chained animations (level-up bursts, confetti).
+  flutter_animate: 4.5.2
+
+  # Small layout helper (typed spacing).
+  gap: 3.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 4.0.0
+
+flutter:
+  uses-material-design: true
